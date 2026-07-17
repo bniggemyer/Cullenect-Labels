@@ -20,10 +20,8 @@ Text1_Align = "left"; // ["left","center","right"]
 // Font Size
 Text1_Font_Size = 5;  // .1
 // Font Family
-Text1_Font = "Open Sans"; // [Open Sans, Open Sans Condensed, Ubuntu, Montserrat]
+Text1_Font = "Arial"; 
 
-// Font Style
-Text1_Font_Style = "Regular"; // [Regular,Black,Bold,ExtraBol,ExtraLight,Light,Medium,SemiBold,Thin,Italic,Black Italic,Bold Italic,ExtraBold Italic,ExtraLight Italic,Light Italic,Medium Italic,SemiBold Italic,Thin Italic]
 // Adjust X and Y Position
 Text1_XY = [0,0]; // .1
 /* [Label Text 2] */
@@ -35,10 +33,8 @@ Text2_Align = "right"; // ["left","center","right"]
 // Font Size
 Text2_Font_Size = 6;  // .1
 // Font Family
-Text2_Font = "Open Sans"; // [Open Sans, Open Sans Condensed, Ubuntu, Montserrat]
+Text2_Font = "Open Sans"; 
 
-// Font Style
-Text2_Font_Style = "Regular"; // [Regular,Black,Bold,ExtraBol,ExtraLight,Light,Medium,SemiBold,Thin,Italic,Black Italic,Bold Italic,ExtraBold Italic,ExtraLight Italic,Light Italic,Medium Italic,SemiBold Italic,Thin Italic]
 // Adjust X and Y Position
 Text2_XY = [0,0]; // .1
 
@@ -209,28 +205,26 @@ Text2_pos = [Text2_posX, Text2_posY, Text2_posZ];
 module label_text1(
             Text1 = Text1,
             Text1_Font = Text1_Font,
-            Text1_Font_Style = Text1_Font_Style,
             Text1_Font_Size = Text1_Font_Size,
             Text1_Align = Text1_Align,
             Text1Pos = Text1_pos
         ) {
 	translate(Text1Pos)
 		linear_extrude(layer + fudge)
-			text(Text1, Text1_Font_Size, font = str(Text1_Font, ":", Text1_Font_Style), halign = Text1_Align, valign = "center");
+			text(Text1, Text1_Font_Size, font = str(Text1_Font), halign = Text1_Align, valign = "center");
 }
 
 // Generate Label Text #2
 module label_text2(
             Text2 = Text2,
             Text2_Font = Text2_Font,
-            Text2_Font_Style = Text2_Font_Style,
             Text2_Font_Size = Text2_Font_Size,
             Text2_Align = Text2_Align,
             Text2Pos = Text2_pos
         ) {
 	translate(Text2Pos)
 		linear_extrude(layer + fudge)
-			text(Text2, Text2_Font_Size, font = str(Text2_Font, ":", Text2_Font_Style), halign = Text2_Align, valign = "center");
+			text(Text2, Text2_Font_Size, font = str(Text2_Font), halign = Text2_Align, valign = "center");
 }
 
 // Socket and Socket Negative Variables
